@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "MCP Server Extension",
+  "version": "1.0.0",
+  "description": "Chrome extension implementing MCP server via service worker",
+  
+  "permissions": [
+    "storage",
+    "tabs",
+    "identity",
+    "identity.email"
+  ],
+  "host_permissions": [ "*://*/*" ],
+  
+  "background": {
+    "service_worker": "sw.js",
+    "type": "module"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentscript.js"],
+      "run_at": "document_start"
+    }
+  ],
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["mcpclient.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  
+  "action": {
+    "default_title": "MCP Server"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmsCRsl62RJ0hJlMgXcX1LdjMcfoY/Z54v/eNvkDvap0/A9rQFVNJr/Zrzg2u5lj95lhZFn0k1qZachgY12ZBrN/AOd6P+p0+H77lCRSxaNZ7PFGFw70IVGUu6ulJw3tdYXG2+Oebi5dOAXqckctxXozJf6P69cLV2PiTQeIyjy6UUX36JVfR+CJVUNg+lkp6p+PfdRL63ojMO7Cc5SOm5ZJl/G3AuHGlFYGej5ZiTpthFz/2Tj65XMl5qav9bJmFnxLbJKinIf+OfCrc1PoLhNQ7RpE2StqumiTYSZ0kl77w3YzIT2OntJPBHHt0wNLWoD24dGX4tYh4qO7Qpi1v9QIDAQAB",
+  "oauth2": {
+    "client_id": "803698923680-4sd64hbk3h03r89ls6tkcq8e6ol1cb38.apps.googleusercontent.com",
+      "scopes": [ "https://www.googleapis.com/auth/userinfo.email", "https://www.googleapis.com/auth/userinfo.profile", "https://www.googleapis.com/auth/client_channel" ]
+  }
+}
